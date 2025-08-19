@@ -1,0 +1,102 @@
+﻿@model LoginViewModel
+
+@{
+    ViewData["Title"] = "Log in";
+}
+
+<div class="login-page d-flex flex-column flex-md-row min-vh-100">
+    <!-- Left image section -->
+    <div class="login-image d-none d-md-block col-md-6"></div>
+
+    <!-- Right login form section -->
+    <main class="login-form-container d-flex align-items-center justify-content-center col-12 col-md-6 p-4">
+        <div class="login-card card shadow-lg p-4 p-md-5 rounded-4 w-100" style="max-width: 460px;">
+            <h2 class="text-center text-primary fw-bold mb-4">@ViewData["Title"]</h2>
+
+            <form id="account" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3 small"></div>
+
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label fw-semibold text-dark">Username</label>
+                    <input asp-for="UserName" class="form-control rounded-pill" placeholder="Enter your username" autocomplete="username" />
+                    <span asp-validation-for="UserName" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label fw-semibold text-dark">Password</label>
+                    <input asp-for="Password" type="password" class="form-control rounded-pill" placeholder="Enter your password" autocomplete="current-password" />
+                    <span asp-validation-for="Password" class="text-danger small"></span>
+                </div>
+
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-gradient text-white rounded-pill fw-semibold py-2">
+                        🔐 Log in
+                    </button>
+                </div>
+
+                <div class="text-center mt-3">
+                    <span>Don't have an account?</span>
+                    <a asp-controller="Account" asp-action="Register" class="text-primary fw-bold">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+
+<!-- Styles -->
+<style>
+    body {
+        margin: 0;
+        background: linear-gradient(135deg, #f3e8ff, #e0f2fe);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+    }
+
+    .login-image {
+        background: url('/resources/login.jpg?v=@DateTime.Now.Ticks') no-repeat center center;
+        background-size: cover;
+        min-height: 100vh;
+    }
+
+    .login-card {
+        background-color: #ffffff;
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-gradient {
+        background: linear-gradient(to right, #1e88e5, #42a5f5);
+        border: none;
+        box-shadow: 0 6px 15px rgba(66, 165, 245, 0.3);
+        transition: all 0.3s ease;
+    }
+
+        .btn-gradient:hover {
+            background: linear-gradient(to right, #1565c0, #2196f3);
+            transform: translateY(-2px);
+        }
+
+    .form-control {
+        padding: 10px 18px;
+        font-size: 1rem;
+    }
+
+    .form-label {
+        font-size: 0.95rem;
+    }
+
+    h2 {
+        font-weight: 700;
+        font-size: 1.6rem;
+        color: #0d47a1;
+    }
+
+    .login-form-container {
+        padding: 2rem 1rem;
+    }
+</style>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

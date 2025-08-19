@@ -1,0 +1,165 @@
+﻿@model AddExpenseViewModel;
+
+@{
+    ViewBag.Title = "Add Expense";
+}
+
+<!-- Bootstrap & Icons (include only if not already in _Layout.cshtml) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+
+<!-- Custom Styles -->
+<style>
+    body {
+        background: linear-gradient(to right, #f8f4fc, #f3ecff);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-card {
+        background-color: #ffffff;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(181, 143, 255, 0.15);
+        padding: 40px 30px;
+        margin-top: 60px;
+    }
+
+    .section-title {
+        color: #6f42c1;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .form-label {
+        color: #6f42c1;
+        font-weight: 500;
+    }
+
+    .btn-purple {
+        background: linear-gradient(135deg, #c084f5, #a56de2);
+        border: none;
+        color: #fff;
+        font-weight: 600;
+        padding: 12px 30px;
+        border-radius: 10px;
+        transition: 0.3s;
+    }
+
+        .btn-purple:hover {
+            background: linear-gradient(135deg, #a56de2, #8647c3);
+            box-shadow: 0 4px 20px rgba(153, 97, 255, 0.3);
+        }
+
+    .btn-secondary-custom {
+        background-color: #e3d4ff;
+        color: #6f42c1;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 10px;
+        border: none;
+        margin-bottom: 15px;
+        transition: 0.2s;
+    }
+
+        .btn-secondary-custom:hover {
+            background-color: #ceb7f5;
+            color: #3d2173;
+        }
+</style>
+
+<!-- Page Header -->
+<div class="container">
+    <div class="text-center mb-4">
+        <h2 class="section-title"><i class="bi bi-plus-square me-2"></i> @ViewBag.Title</h2>
+        <hr class="w-25 mx-auto border-3" style="border-color: #dabfff;" />
+    </div>
+</div>
+
+<!-- Add Category / Account Buttons -->
+<div class="container text-center mb-4">
+    <form asp-controller="CategoryExpense" asp-action="Add" method="get" class="d-inline-block me-3">
+        <button type="submit" class="btn btn-secondary-custom">
+            <i class="bi bi-folder-plus me-1"></i> Add New Category
+        </button>
+    </form>
+    <form asp-controller="Account" asp-action="Add" method="get" class="d-inline-block">
+        <button type="submit" class="btn btn-secondary-custom">
+            <i class="bi bi-wallet2 me-1"></i> Add New Account
+        </button>
+    </form>
+</div>
+
+<!-- Expense Form -->
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-xl-6">
+            <div class="form-card">
+                <form method="post">
+                    <div class="mb-3">
+                        <label asp-for="@Model.Amount" class="form-label">Amount</label>
+                        <input asp-for="@Model.Amount" class="form-control" aria-required="true" />
+                        <span asp-validation-for="Amount" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="@Model.Description" class="form-label">Description</label>
+                        <input asp-for="@Model.Description" class="form-control" aria-required="true" />
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="@Model.Date" class="form-label">Date</label>
+                        <input type="datetime-local" asp-for="@Model.Date" class="form-control" aria-required="true" value="@DateTime.Now.ToString("yyyy-MM-ddTHH:mm")" />
+                        <span asp-validation-for="Date" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="@Model.CategoryId" class="form-label">Category</label>
+                        @if (Model.Categories.Any())
+                        {
+                            <select asp-for="@Model.CategoryId" class="form-control">
+                                @foreach (var category in Model.Categories)
+                                {
+                                    <option value="@category.Id">@category.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        }
+                        else
+                        {
+                            <p class="text-danger">There are no categories yet. Please, add a new category!</p>
+                        }
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="@Model.AccountId" class="form-label">Account</label>
+                        @if (Model.Accounts.Any())
+                        {
+                            <select asp-for="@Model.AccountId" class="form-control">
+                                @foreach (var account in Model.Accounts)
+                                {
+                                    <option value="@account.Id">@account.Name</option>
+                                }
+                            </select>
+                            <span asp-validation-for="AccountId" class="text-danger"></span>
+                        }
+                        else
+                        {
+                            <p class="text-danger">There are no accounts yet. Please, add a new account!</p>
+                        }
+                    </div>
+
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-purple">
+                            <i class="bi bi-plus-circle me-1"></i> Add Expense
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Validation Scripts -->
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

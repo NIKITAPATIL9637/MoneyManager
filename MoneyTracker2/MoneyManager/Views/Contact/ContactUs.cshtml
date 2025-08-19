@@ -1,0 +1,107 @@
+﻿@model MoneyManager.Core.Models.ContactUsViewModel
+
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.5.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+<section class="container py-5 d-flex justify-content-center">
+  <div class="card shadow rounded-4 w-100" style="max-width: 900px;">
+    <div class="row g-0">
+
+      <!-- Left: Contact Form -->
+      <div class="col-md-7 p-5">
+        <h3 class="mb-4">@ViewData["Title"]</h3>
+        @if (ViewBag.Message != null)
+        {
+          <div class="alert alert-success">@ViewBag.Message</div>
+        }
+
+        <form asp-action="ContactUs" method="post" novalidate class="needs-validation">
+          <div class="alert alert-danger d-none" id="form-summary"><ul></ul></div>
+
+          <!-- Name -->
+          <div class="mb-3">
+            <label asp-for="Name" class="form-label"></label>
+            <input asp-for="Name" class="form-control" required maxlength="100" />
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter your name.</div>
+          </div>
+
+          <!-- Email -->
+          <div class="mb-3">
+            <label asp-for="Email" class="form-label"></label>
+            <input asp-for="Email" type="email" class="form-control" required />
+            <div class="valid-feedback">Valid email!</div>
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+
+          <!-- Subject -->
+          <div class="mb-3">
+            <label asp-for="Subject" class="form-label"></label>
+            <input asp-for="Subject" class="form-control" required maxlength="100" />
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter a subject.</div>
+          </div>
+
+          <!-- Message -->
+          <div class="mb-3">
+            <label asp-for="Message" class="form-label"></label>
+            <textarea asp-for="Message" class="form-control" rows="5" required maxlength="1000"></textarea>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please enter your message.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Right: Contact Info Panel -->
+      <div class="col-md-5 bg-light p-5">
+        <h5><i class="bi bi-geo-alt-fill me-2"></i>Our Location</h5>
+        <p>123 Finance St.<br />Moneyville, MG 56789</p>
+        <h5 class="mt-4"><i class="bi bi-envelope-fill me-2"></i>Email Us</h5>
+        <p>support@example.com</p>
+        <h5 class="mt-4"><i class="bi bi-telephone-fill me-2"></i>Call Us</h5>
+        <p>+1 (800) 123‑4567</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.5.0/dist/js/bootstrap.bundle.min.js"></script>
+
+@section Scripts {
+  <script>
+    (() => {
+      const form = document.querySelector('.needs-validation');
+
+      // Live validation
+      form.querySelectorAll('input, textarea').forEach(input => {
+        input.addEventListener('input', () => {
+          input.classList.toggle('is-valid', input.checkValidity());
+          input.classList.toggle('is-invalid', !input.checkValidity());
+        });
+      });
+
+      // Submit handler with error summary
+      form.addEventListener('submit', e => {
+        if (!form.checkValidity()) {
+          e.preventDefault();
+          e.stopPropagation();
+          form.classList.add('was-validated');
+          const summary = document.getElementById('form-summary');
+          summary.querySelector('ul').innerHTML = '';
+          form.querySelectorAll(':invalid').forEach(i => {
+            const label = document.querySelector(`label[for="${i.id}"]`)?.innerText || i.name;
+            summary.querySelector('ul').innerHTML += `<li><strong>${label}</strong>: ${i.validationMessage}</li>`;
+          });
+          summary.classList.remove('d-none');
+        }
+      });
+    })();
+  </script>
+}

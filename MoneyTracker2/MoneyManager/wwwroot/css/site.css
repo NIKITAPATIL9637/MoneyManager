@@ -1,0 +1,106 @@
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 60px;
+    background: linear-gradient(to right, #f3e8ff, #ede9fe);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+/* Welcome Center Positioning */
+#welcome, #adminHome {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Header Title */
+#h1Welcome {
+    color: #6a0dad;
+    font-weight: 700;
+    font-size: 2.2rem;
+    text-align: center;
+}
+
+/* Button Styling */
+.button {
+    border-radius: 6px;
+    padding: 8px 20px;
+    font-weight: 500;
+    background-color: #6f42c1;
+    color: #fff;
+    border: none;
+    transition: background-color 0.3s ease;
+}
+
+    .button:hover {
+        background-color: #5a32a3;
+    }
+
+/* Layout Helpers */
+.inline {
+    display: inline-block;
+}
+
+.col-8 {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.container-name div {
+    display: inline-block;
+    width: 100%;
+    max-width: 500px;
+    margin: 10px 0;
+}
+
+/* Widget Boxes */
+.widget {
+    border-radius: 1rem;
+    background: linear-gradient(135deg, #7e22ce, #9333ea);
+    color: white;
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+    .widget:hover {
+        transform: translateY(-4px);
+    }
+
+    /* Specific Widget Types */
+    .widget.income {
+        background: linear-gradient(135deg, #16a34a, #22c55e);
+    }
+
+    .widget.expense {
+        background: linear-gradient(135deg, #dc2626, #ef4444);
+    }
+
+    .widget.balance {
+        background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+    }
+
+    .widget > div:first-child {
+        font-size: 1.25rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+    }
+
+    .widget h3 {
+        font-size: 2rem;
+        font-weight: 700;
+    }

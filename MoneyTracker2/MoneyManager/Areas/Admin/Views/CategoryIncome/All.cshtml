@@ -1,0 +1,98 @@
+﻿@model IEnumerable<CategoryIncomeViewModel>
+
+@{
+    ViewBag.Title = "All Income Categories";
+}
+
+<!-- Page Header -->
+<div class="text-center my-5 animate__animated animate__fadeInDown">
+    <h2 class="fw-bold display-4 text-gradient-purple">📈 @ViewBag.Title</h2>
+    <p class="text-muted fs-5">Track all your sources of income in one place, and manage them easily.</p>
+</div>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-12 col-md-10 col-lg-8">
+            <form class="mb-4" asp-area="Admin" asp-controller="CategoryIncome" asp-action="Add" method="get">
+                <input type="submit" value="➕ Add New Category" class="btn btn-glass-purple btn-lg w-100" />
+            </form>
+
+            @if (Model.Count() != 0)
+            {
+                <div class="glass-card shadow">
+                    <table class="table table-hover table-bordered text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>📋 Category Name</th>
+                                <th>⚙️ Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var category in Model)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@Html.Raw(@category.Name)</td>
+                                    <td>
+                                        <div class="d-flex justify-content-center gap-2">
+                                            @using (Html.BeginForm("Edit", "CategoryIncome", FormMethod.Get))
+                                            {
+                                                <input type="submit" class="btn btn-warning btn-sm px-3" value="Edit" />
+                                                <input name="id" type="hidden" value="@category.Id" />
+                                            }
+                                            @using (Html.BeginForm("Delete", "CategoryIncome", FormMethod.Post))
+                                            {
+                                                <input type="submit" class="btn btn-danger btn-sm px-3" onclick="return confirm('Are you sure you want to delete this item?')" value="Delete" />
+                                                <input name="id" type="hidden" value="@category.Id" />
+                                            }
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-info text-center mt-4">No income categories found. Start by adding one! 💡</div>
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"></script>
+}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #ede9fe, #f5f3ff);
+    }
+
+    .text-gradient-purple {
+        background: linear-gradient(to right, #9333ea, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .btn-glass-purple {
+        background: linear-gradient(135deg, #a78bfa, #7c3aed);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+        transition: 0.3s ease;
+    }
+
+        .btn-glass-purple:hover {
+            background: linear-gradient(135deg, #6d28d9, #8b5cf6);
+            box-shadow: 0 8px 25px rgba(109, 40, 217, 0.4);
+        }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+        padding: 20px;
+    }
+</style>

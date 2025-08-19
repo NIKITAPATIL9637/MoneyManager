@@ -1,0 +1,257 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- Bootstrap + Font Awesome + AOS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ede9fe, #f3e8ff);
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        
+        .admin-container {
+            max-width: 1200px;
+            margin: 30px auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+            padding: 4rem 2rem;
+            color: white;
+            text-align: center;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+        }
+
+            .header-section i {
+                font-size: 3rem;
+                color: #facc15;
+                margin-bottom: 1rem;
+            }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-top: 3rem;
+            text-align: center;
+            background: linear-gradient(to right, #9333ea, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #7e22ce;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            padding: 2rem 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.96);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+            border: 2px solid #d8b4fe;
+            transition: transform 0.3s ease;
+        }
+
+            .feature-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            }
+
+        .feature-icon {
+            font-size: 2rem;
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .add-icon {
+            background: linear-gradient(135deg, #10b981, #34d399);
+        }
+
+        .edit-icon {
+            background: linear-gradient(135deg, #f59e0b, #fbbf24);
+        }
+
+        a.text-reset {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .footer-note {
+            text-align: center;
+            padding: 2rem;
+            font-size: 1rem;
+            color: #a78bfa;
+        }
+
+            .footer-note a {
+                font-weight: 600;
+                color: #7c3aed;
+                text-decoration: none;
+            }
+
+                .footer-note a:hover {
+                    text-decoration: underline;
+                }
+
+        /* Admin Widgets */
+        .widget {
+            border-radius: 1rem;
+            padding: 1.5rem;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+
+            .widget:hover {
+                transform: translateY(-4px);
+            }
+
+            .widget.income {
+                background: linear-gradient(135deg, #16a34a, #22c55e);
+            }
+
+            .widget.expense {
+                background: linear-gradient(135deg, #dc2626, #ef4444);
+            }
+
+            .widget.balance {
+                background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+            }
+
+            .widget > div:first-child {
+                font-size: 1.25rem;
+                font-weight: 600;
+            }
+
+            .widget h3 {
+                font-size: 2rem;
+                font-weight: 700;
+                margin-top: 0.5rem;
+            }
+    </style>
+</head>
+<body>
+
+  
+
+    <!-- Page Content -->
+    <div class="container">
+        <div class="admin-container">
+            <!-- Header -->
+            <div class="header-section">
+                <i class="fas fa-crown"></i>
+                <h1>Welcome, Admin! 👑</h1>
+                <p>Manage your financial categories with style & control 💼✨</p>
+            </div>
+
+            <!-- Summary Widgets -->
+            <div class="row g-4 px-4 mt-4">
+                <div class="col-md-4">
+                    <div class="widget income">
+                        <div>Total Income</div>
+                        <h3>₹100,000</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="widget expense">
+                        <div>Total Expense</div>
+                        <h3>₹45,000</h3>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="widget balance">
+                        <div>Net Balance</div>
+                        <h3>₹55,000</h3>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Income Section -->
+            <div class="section-title">💰 Income Categories</div>
+            <p class="section-subtitle">Track where your income flows from.</p>
+            <div class="feature-grid">
+                <a asp-area="Admin" asp-controller="CategoryIncome" asp-action="Add" class="text-reset">
+                    <div class="feature-card" data-aos="fade-up">
+                        <div class="feature-icon add-icon"><i class="fas fa-plus"></i></div>
+                        <h5>Add Income Category</h5>
+                        <p>Create sources like Salary, Business, Freelance, etc.</p>
+                    </div>
+                </a>
+                <a asp-area="Admin" asp-controller="CategoryIncome" asp-action="Edit" class="text-reset">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon edit-icon"><i class="fas fa-edit"></i></div>
+                        <h5>Edit Income Category</h5>
+                        <p>Keep your earning streams well-organized.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Expense Section -->
+            <div class="section-title">💸 Expense Categories</div>
+            <p class="section-subtitle">Understand where your money goes.</p>
+            <div class="feature-grid">
+                <a asp-area="Admin" asp-controller="CategoryExpense" asp-action="Add" class="text-reset">
+                    <div class="feature-card" data-aos="fade-up">
+                        <div class="feature-icon add-icon"><i class="fas fa-plus"></i></div>
+                        <h5>Add Expense Category</h5>
+                        <p>Log spending areas like Rent, Food, Travel, etc.</p>
+                    </div>
+                </a>
+                <a asp-area="Admin" asp-controller="CategoryExpense" asp-action="Edit" class="text-reset">
+                    <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-icon edit-icon"><i class="fas fa-edit"></i></div>
+                        <h5>Edit Expense Category</h5>
+                        <p>Update categories as your lifestyle changes.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Footer -->
+            <div class="footer-note">
+                🚀 Want full reports? Jump to the <a asp-controller="Home" asp-action="Dashboard">Main Dashboard</a> for insights & analytics.
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900 });
+    </script>
+</body>
+</html>
